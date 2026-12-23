@@ -9,10 +9,10 @@ on:
     inputs:
       app_name:
         description: 安装包名称
-        default: 'app'
+        default: 'DSHA'
       version_name:
         description: 版本号（versionName）
-        default: '1.0.0'
+        default: '2.1'
       version_code:
         description: 版本代号（versionCode，整数）
         default: '1'
@@ -49,8 +49,8 @@ jobs:
           echo "版本已设为 $VN ($VC)"
 
       # 5. 构建；命令可以按需改，例如只编某个模块 :app:assembleDebug
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Build Release APK
+        run: ./gradlew assembleRelease --no-daemon
 
       # 把产物改成你指定的安装包名称
       - name: Rename APK
